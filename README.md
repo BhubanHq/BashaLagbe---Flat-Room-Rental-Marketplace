@@ -3,7 +3,7 @@
 A full-stack real estate marketplace for Bangladesh that simplifies property rentals and sales by connecting landlords and tenants directly.
 
 🚀 **Live Demo:** [bashalagbe-7se3.onrender.com](https://bashalagbe-7se3.onrender.com)
-📂 **Repository:** [github.com/mahirTaj/BashaLagbe](https://github.com/mahirTaj/BashaLagbe)
+📂 **Repository:** [github.com/BhubanHq/BashaLagbe---Flat-Room-Rental-Marketplace](https://github.com/BhubanHq/BashaLagbe---Flat-Room-Rental-Marketplace)
 
 ---
 
@@ -61,8 +61,8 @@ BashaLagbe addresses inefficiencies in the Bangladeshi rental market by offering
 
 ```bash
 # Clone repo
-git clone https://github.com/mahirTaj/BashaLagbe.git
-cd BashaLagbe
+git clone https://github.com/BhubanHq/BashaLagbe---Flat-Room-Rental-Marketplace.git
+cd BashaLagbe---Flat-Room-Rental-Marketplace
 
 # Install dependencies
 npm install

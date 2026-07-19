@@ -4,9 +4,14 @@ const mongoose = require('mongoose');
 const bcrypt = require('bcryptjs');
 const User = require('../models/User');
 
-const MONGO = process.env.MONGO_URI || 'mongodb+srv://mahir19800:q1w2e3r4t5@cluster0.17romrq.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0';
+const MONGO = process.env.MONGO_URI;
 
 async function run() {
+  if (!MONGO) {
+    console.error('MONGO_URI environment variable is required to run this script.');
+    process.exit(1);
+  }
+
   const email = process.env.SUPERADMIN_EMAIL || process.argv[2] || 'admin@example.com';
   const password = process.env.SUPERADMIN_PASSWORD || process.argv[3] || 'ChangeMe123!';
 
