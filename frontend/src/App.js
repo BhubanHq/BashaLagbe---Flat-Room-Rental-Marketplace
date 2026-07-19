@@ -42,6 +42,9 @@ import UserReports from './pages/UserReports';
 import UserProfile from './pages/UserProfile';
 import ReportForm from './pages/ReportForm';
 import MenuIcon from '@mui/icons-material/Menu';
+import OAuthSuccess from './pages/OAuthSuccess';
+import MoveInScheduler from './pages/MoveInScheduler';
+import EventIcon from '@mui/icons-material/Event';
 
 // Lazy import to avoid circular dependency
 const AdminLogin = React.lazy(() => import('./pages/AdminLogin'));
@@ -247,6 +250,9 @@ function Nav() {
             <MenuItem onClick={() => { navigate('/trends'); handleMobileMenuClose(); }}>
               <AssessmentIcon sx={{ mr: 1.5 }} /> Trends
             </MenuItem>
+            <MenuItem onClick={() => { navigate('/movein'); handleMobileMenuClose(); }}>
+              <EventIcon sx={{ mr: 1.5 }} /> Move-in Scheduler
+            </MenuItem>
             {user && user.role === 'admin' && (
               <MenuItem onClick={() => { navigate('/admin-panel'); handleMobileMenuClose(); }}>
                  Admin Panel
@@ -307,6 +313,9 @@ function Nav() {
           </NavButton>
           <NavButton startIcon={<AssessmentIcon />} onClick={() => navigate('/trends')} data-active={location.pathname.startsWith('/trends')}>
             Trends
+          </NavButton>
+          <NavButton startIcon={<EventIcon />} onClick={() => navigate('/movein')} data-active={location.pathname.startsWith('/movein')}>
+            Move-in Scheduler
           </NavButton>
           {/* Admin button, visible only to admin users */}
           {user && user.role === 'admin' && (
@@ -576,6 +585,8 @@ const router = createBrowserRouter(
         { path: 'map', element: <MapPage /> },
         { path: 'trends', element: <RentalTrends /> },
         { path: 'compare-areas', element: <CompareAreas /> },
+        { path: 'movein', element: <MoveInScheduler /> },
+        { path: 'oauth-success', element: <OAuthSuccess /> },
         { path: 'trends-dashboard', element: <RentTrendsDashboard /> },
         { path: 'heatmap', element: <RentHeatmap /> },
         { path: 'login', element: <Login /> },

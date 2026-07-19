@@ -1,6 +1,7 @@
 const express = require('express');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
+const passport = require('../config/passport');
 const User = require('../models/User');
 
 const router = express.Router();
@@ -67,6 +68,21 @@ router.get('/me', async (req, res) => {
     res.status(500).json({ error: 'Server error' });
   }
 });
+
+// Google OAuth login
+router.get('/google',
+  passport.authenticate('google', { scope: ['profile', 'email'], session: false })
+);
+
+// Google OAuth callback — issues a token in the same format as /login and /register
+router.get('/google/callback',
+  passport.authenticate('google', { session: false, failureRedirect: '/login' }),
+  (req, res) => {
+    const token = jwt.sign({ sub: req.user._id, role: req.user.role }, JWT_SECRET, { expiresIn: TOKEN_EXPIRY });
+    const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:3000';
+    res.redirect(`${frontendUrl}/oauth-success?token=${token}`);
+  }
+);
 
 module.exports = router;
 

@@ -142,16 +142,24 @@ async function startServer() {
   console.log('📋 Registering API routes...');
 
   // Require routes here (after DB is connected) to avoid top-level queries
+  const passport = require('./backend/config/passport');
   const authRoutes = require('./backend/routes/auth');
   const listingsRoutes = require('./backend/routes/listings');
   const adminRoutes = require('./backend/routes/admin');
   const trendsRoutes = require('./backend/routes/trends');
+  const moveinRoutes = require('./backend/routes/movein');
+
+  app.use(passport.initialize());
 
   // Apply DB connection check to all API routes
   app.use('/api/auth', checkDBConnection, authRoutes);
   app.use('/api/listings', checkDBConnection, listingsRoutes);
   app.use('/api/admin', checkDBConnection, adminRoutes);
   app.use('/api/trends', checkDBConnection, trendsRoutes);
+  app.use('/api/movein', checkDBConnection, moveinRoutes);
+
+  const { startMoveInReminderCron } = require('./backend/cron/reminder');
+  startMoveInReminderCron();
 
   console.log('✅ API routes registered successfully');
 
